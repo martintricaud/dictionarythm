@@ -1,0 +1,33 @@
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#fff, #170d14);
+	--ink: light-dark(#1d1024, #fbe9f0);
+	--band: light-dark(#ffb5cb, #431630);
+	--soft: light-dark(#ffd3e0, #5a2443);
+	--hit: light-dark(#1d1024, #ffb5cb);
+	--go: light-dark(#1f35e0, #a9b4ff);
+	--on: light-dark(#fff, #170d14);
+	--dim: light-dark(#5f4d66, #cfb0c0);
+	--line: light-dark(#e6d9e0, #4a3040);
+	--edge: light-dark(#b9a3b0, #7d5a6c);
+	--head: 150px;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 Archivo, 'Helvetica Neue', Arial, sans-serif; }
+h1, h3, p { margin: 0; }
+h1 { font-size: 20px; font-weight: 800; }
+h3 { font-size: 15px; font-weight: 750; }
+button, select, input { font: inherit; color: inherit; min-height: 28px; border: 1px solid var(--edge); border-radius: 6px; background: var(--bg); padding: 0 9px; }
+button { cursor: pointer; font-weight: 600; }
+button:disabled { opacity: 0.4; cursor: default; }
+button[aria-pressed='true']:not(.name) { background: var(--go); border-color: var(--go); color: var(--on); }
+/* A state switch (mute, solo) is a small square that fills. A quiet button removes what it sits on. */
+.state { padding: 0; min-height: 22px; border-radius: 3px; font-size: 12px; }
+.quiet { border: 0; background: none; padding: 0 6px; min-height: 20px; font-size: 11px; color: var(--dim); }
+.strip.name, .step { min-height: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dim, small { color: var(--dim); font-size: 13px; }
+:focus-visible { outline: 2px solid var(--go); outline-offset: 1px; }
+/* --at is the position in the cycle that sounds. One thing plays at a time, so one variable is enough. */
+.playhead { position: absolute; inset-block: 0; left: calc(var(--at, 0) * 100%); width: 2px; background: var(--go); pointer-events: none; z-index: 3; }
+@media (max-width: 640px) { :root { --head: 112px; } }

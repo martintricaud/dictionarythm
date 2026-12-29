@@ -39,12 +39,14 @@ Interface (each one corrects something the prototype got wrong):
 
 Before saying that a change works: `pnpm test && pnpm check`, then look at the page in a browser at about 1240 and 390 px wide, and listen if the change touches sound.
 
-## State of the project (25 December 2026)
+## State of the project (29 December 2026)
 
 Works, and was checked in a browser: the dictionary (42 rhythms, 16 grooves), listening, tracks with several lanes, regions (add, move, resize, delete, edit steps), formulas, own rhythms and grooves, undo, written brief, export and import.
 
 Checked once, against the prototype, with a script that is not kept: the parser gives the same hits as Strudel on every pattern of the dictionary, and 40 random grooves imported from the prototype sound identical (3,108 hits).
 
-Never tried: a real phone, Safari, Firefox. No deployment exists.
+Never tried: a real phone, Safari, Firefox.
+
+The site is at https://martintricaud.github.io/dictionarythm/. Each push to `main` runs `.github/workflows/deploy.yml`, which tests, checks, builds with `BASE_PATH=/dictionarythm` and publishes to GitHub Pages.
 
 The planned work is in `.claude/plan-backlog/`, one file per subject. Rename a file from `TODO-` to `DONE-` when it is finished, and update this section.

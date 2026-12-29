@@ -2,6 +2,8 @@
 
 A playable dictionary of drum rhythms, and a composer for grooves made of them. It gives a songwriter named, composable terms to brief a drummer with, instead of sheet music: put a tresillo on the kick, loop a laz against a backbeat, rush the snare by 12 ms, then copy the result as a written brief.
 
+It is online at https://martintricaud.github.io/dictionarythm/.
+
 It is a static SvelteKit site. There is no server and no account: the state lives in the browser.
 
 | Command | Effect |
